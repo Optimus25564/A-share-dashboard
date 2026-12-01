@@ -5,10 +5,8 @@ name: Scan Signals
 #   有触发 (个股信号变化 / 宏观门控开关 / 仓位建议变化 / Top5 变化) → 推送并写明触发原因;
 #   无触发 → sender 静默跳过, 不打扰。
 # 注意: GITHUB_TOKEN 的 push 不会触发 on:push workflow, 所以本 workflow 在提交状态后直接推送通知。
+# Paused at owner request on 2026-12-01. No automatic triggers.
 on:
-  schedule:
-    - cron: '30 7 * * 1-5'
-    - cron: '30 21 * * 1-5'
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +15,7 @@ concurrency:
 
 jobs:
   scan:
+    if: ${{ false }} # Paused; re-enable explicitly before running.
     runs-on: ubuntu-latest
     permissions:
       contents: write
