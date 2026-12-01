@@ -1,8 +1,7 @@
 name: Refresh Futunn K-lines
 
+# Paused at owner request on 2026-12-01. No automatic triggers.
 on:
-  schedule:
-    - cron: '15 2 * * 1-6'
   workflow_dispatch:
 
 concurrency:
@@ -11,6 +10,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: ${{ false }} # Paused; re-enable explicitly before running.
     runs-on: ubuntu-latest
     permissions:
       contents: write
