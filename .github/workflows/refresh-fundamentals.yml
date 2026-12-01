@@ -6,9 +6,8 @@ name: Refresh Fundamentals
 #   3) 双市场: 市值
 #   4) 审计 (0 error 才提交) + 重算 6 因子评分
 # A股季报由巨潮官方 PDF 管线处理 (财报季手动/会话内运行, 见 DATA_QUALITY_AUDIT.md)。
+# Paused at owner request on 2026-12-01. No automatic triggers.
 on:
-  schedule:
-    - cron: '0 2 * * 6'
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +16,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: ${{ false }} # Paused; re-enable explicitly before running.
     runs-on: ubuntu-latest
     permissions:
       contents: write
