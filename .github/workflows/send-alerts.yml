@@ -1,11 +1,7 @@
 name: Send Alerts
 
+# Paused at owner request on 2026-12-01. No automatic triggers.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'data/alerts_state.json'
-      - 'data/alerts_state_us.json'
   workflow_dispatch:
 
 concurrency:
@@ -14,6 +10,7 @@ concurrency:
 
 jobs:
   send:
+    if: ${{ false }} # Paused; re-enable explicitly before running.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
